@@ -1142,6 +1142,11 @@ function renderOfficialLinkButton(ship, label = "해군 공식 사이트 보기 
               <th>특수장비 및 탑재능력</th>
               <td>${s2.special}</td>
             </tr>
+            <tr>
+  <td>${renderOfficialLinkButton(s1, "해군 공식 사이트 보기 ↗")}</td>
+  <th>공식 사이트</th>
+  <td>${renderOfficialLinkButton(s2, "해군 공식 사이트 보기 ↗")}</td>
+</tr>
           </table>
         `;
       }
