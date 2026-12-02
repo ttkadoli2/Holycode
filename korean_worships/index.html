@@ -793,6 +793,14 @@
     let selectedShipId = "DDH-I";
     let compareList = ["DDG-II", "DDH-II"]; // 비교 모드 초기 선택값
 
+function renderOfficialLinkButton(ship, label = "해군 공식 사이트 보기 ↗") {
+      const url = ship && ship.officialUrl ? ship.officialUrl.trim() : "";
+      if (!url) {
+        return `<span class="official-link-btn disabled">공식 링크 준비중</span>`;
+      }
+      return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="official-link-btn">${label}</a>`;
+    }
+    
     function init() {
       renderCategories();
       renderSidebar();
