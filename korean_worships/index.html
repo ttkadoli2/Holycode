@@ -1070,3 +1070,94 @@
   </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>대한민국 해군 주요 함정</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 16px;
+      background: #f5f7fa;
+      color: #222;
+    }
+    .ship-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .ship-card {
+      background: #fff;
+      border: 1px solid #dce2e8;
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .ship-type {
+      display: inline-block;
+      font-size: 12px;
+      background: #e8f0fe;
+      color: #1967d2;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .ship-card h2 {
+      margin: 4px 0 12px;
+      font-size: 18px;
+    }
+    .ship-card p {
+      margin: 6px 0;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .ship-card a {
+      display: inline-block;
+      margin-top: 10px;
+      color: #1967d2;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .ship-card a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h1>대한민국 해군 주요 함정</h1>
+  <div id="ship-list" class="ship-grid"></div>
+
+  <!-- 1. ships.js를 먼저 불러와 전역 변수 `ships`를 생성 -->
+  <script src="./ships.js"></script>
+
+  <!-- 2. `ships` 배열을 순회하며 화면에 렌더링 -->
+  <script>
+    const container = document.getElementById("ship-list");
+
+    if (Array.isArray(ships) && ships.length > 0) {
+      container.innerHTML = ships
+        .map(
+          (ship) => `
+          <article class="ship-card" data-id="${ship.id}">
+            <span class="ship-type">${ship.type}</span>
+            <h2>${ship.name}</h2>
+            <p><strong>배수량:</strong> ${ship.displacement}</p>
+            <p><strong>속도:</strong> ${ship.speed}</p>
+            <p><strong>무장:</strong> ${ship.armament}</p>
+            <a href="${ship.officialUrl}" target="_blank" rel="noopener noreferrer">
+              공식 홈페이지 바로가기 →
+            </a>
+          </article>
+        `
+        )
+        .join("");
+    } else {
+      container.innerHTML = "<p>표시할 함정 데이터가 없습니다.</p>";
+    }
+  </script>
+</body>
+</html>
