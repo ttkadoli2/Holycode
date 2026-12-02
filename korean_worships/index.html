@@ -964,6 +964,14 @@ function renderOfficialLinkButton(ship, label = "해군 공식 사이트 보기 
                 ${ship.classCode}
                 <span class="desc-badge">${ship.division} · ${ship.category}</span>
               </h2>
+              
+              <div class="desc-header-row">
+                <h2>
+                  ${ship.classCode}
+                  <span class="desc-badge">${ship.division} · ${ship.category}</span>
+                </h2>
+                ${renderOfficialLinkButton(ship)}
+              </div>
 
               <div class="naming-rule">
                 <strong>함명 제정 기준:</strong> ${ship.namingRule}
